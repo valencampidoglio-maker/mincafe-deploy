@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiN Café | Menú</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <div class="container header-inner">
+    <a class="logo" href="index.html">MiN Café</a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav id="menu-principal">
+      <a href="index.html">Inicio</a>
+      <a class="activo" href="menu.html">Menú</a>
+      <a href="espacio.html">El espacio</a>
+      <a href="flores.html">Flores y plantas</a>
+      <a href="reserva.html">Reservas</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+        <span class="eyebrow">Nuestro menú</span>
+        <h1>Sabores para cada momento</h1>
+        <p>Cafés, desayunos, pastelería y opciones saladas para disfrutar durante todo el día.</p>
+        <a class="btn" href="reserva.html">Reservar mesa</a>
+      </div>
+      <img src="img/menu-principal.jpg" alt="Café y pastelería de MiN">
+    </div>
+  </section>
+
+  <section>
+    <div class="container menu-grid">
+
+      <article class="menu-card">
+        <img src="img/menu-cafe-caliente.jpg" alt="Café caliente">
+        <div class="content">
+          <h2>Cafés calientes</h2>
+          <ul class="lista-precios">
+            <li><span>Espresso</span><strong>$2.500</strong></li>
+            <li><span>Americano</span><strong>$2.800</strong></li>
+            <li><span>Cappuccino</span><strong>$3.800</strong></li>
+            <li><span>Latte</span><strong>$3.800</strong></li>
+            <li><span>Mocha</span><strong>$4.200</strong></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img src="img/menu-cafe-frio.jpg" alt="Café frío">
+        <div class="content">
+          <h2>Cafés fríos</h2>
+          <ul class="lista-precios">
+            <li><span>Iced Latte</span><strong>$3.800</strong></li>
+            <li><span>Cold Brew</span><strong>$3.500</strong></li>
+            <li><span>Iced Mocha</span><strong>$4.200</strong></li>
+            <li><span>Limonada</span><strong>$3.200</strong></li>
+            <li><span>Té helado</span><strong>$3.000</strong></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img src="img/menu-desayunos.jpg" alt="Desayunos">
+        <div class="content">
+          <h2>Desayunos</h2>
+          <ul class="lista-precios">
+            <li><span>Tostadas con palta</span><strong>$5.800</strong></li>
+            <li><span>Huevos revueltos</span><strong>$5.500</strong></li>
+            <li><span>Bowl de granola</span><strong>$4.800</strong></li>
+            <li><span>Pancakes</span><strong>$5.800</strong></li>
+            <li><span>Tostadas francesas</span><strong>$5.500</strong></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img src="img/menu-pasteleria.jpg" alt="Pastelería">
+        <div class="content">
+          <h2>Pastelería</h2>
+          <ul class="lista-precios">
+            <li><span>Medialuna</span><strong>$2.200</strong></li>
+            <li><span>Cookie de chocolate</span><strong>$2.800</strong></li>
+            <li><span>Torta del día</span><strong>$4.200</strong></li>
+            <li><span>Brownie</span><strong>$3.500</strong></li>
+            <li><span>Muffin</span><strong>$3.000</strong></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img src="img/menu-salado.jpg" alt="Opciones saladas">
+        <div class="content">
+          <h2>Opciones saladas</h2>
+          <ul class="lista-precios">
+            <li><span>Sándwich tostado</span><strong>$5.500</strong></li>
+            <li><span>Sándwich de pollo</span><strong>$6.200</strong></li>
+            <li><span>Ensalada de estación</span><strong>$5.800</strong></li>
+            <li><span>Wrap vegetariano</span><strong>$5.800</strong></li>
+            <li><span>Sopa del día</span><strong>$4.800</strong></li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-logo">MiN Café</div>
+      <div class="footer-small">Café · comida · buenos momentos</div>
+    </div>
+    <div class="footer-contacto">
+      <a href="tel:+541170185910">11 7018-5910</a>
+      <a href="mailto:Mincafeoficial@gmail.com">Mincafeoficial@gmail.com</a>
+      <a href="https://www.instagram.com/mincafeoficial/" target="_blank" rel="noopener">@mincafeoficial</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const boton = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('menu-principal');
+  if(!boton || !menu) return;
+
+  function cerrarMenu(){
+    menu.classList.remove('menu-abierto');
+    boton.classList.remove('abierto');
+    boton.setAttribute('aria-expanded','false');
+    document.body.classList.remove('menu-mobile-open');
+  }
+
+  boton.addEventListener('click', function(){
+    const abrir = !menu.classList.contains('menu-abierto');
+    menu.classList.toggle('menu-abierto', abrir);
+    boton.classList.toggle('abierto', abrir);
+    boton.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    document.body.classList.toggle('menu-mobile-open', abrir);
+  });
+
+  menu.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', cerrarMenu);
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') cerrarMenu();
+  });
+
+  window.addEventListener('resize', function(){
+    if(window.innerWidth > 850) cerrarMenu();
+  });
+})();
+</script>
+</body>
+</html>

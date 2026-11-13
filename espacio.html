@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiN Café | El espacio</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header><div class="container header-inner"><a class="logo" href="index.html">MiN Café</a><button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button><nav id="menu-principal"><a href="index.html">Inicio</a><a href="menu.html">Menú</a><a class="activo" href="espacio.html">El espacio</a><a href="flores.html">Flores y plantas</a>
+      <a href="reserva.html">Reservas</a></nav></div></header>
+<main>
+  <section class="page-hero"><div class="container page-hero-grid"><div><span class="eyebrow">El espacio</span><h1>Un lugar para quedarse</h1><p>Un ambiente cálido, tranquilo y con mucha presencia de plantas, pensado para encontrarse, trabajar o simplemente disfrutar un rato.</p><a class="btn" href="reserva.html">Reservá tu visita</a></div><img src="img/espacio-1.jpg" alt="Patio interior de MiN Café con plantas y pared de ladrillo"></div></section>
+
+  <section><div class="container"><div class="section-head"><span class="eyebrow">Nuestra casa</span><h2>La experiencia MiN</h2><p>El lugar combina madera, vegetación, ladrillo y luz cálida. Cada sector tiene una identidad distinta, pero mantiene el mismo estilo relajado de MiN.</p></div>
+    <div class="gallery">
+      <figure><img src="img/espacio-2.jpg" alt="Patio interior de MiN Café"><figcaption>Patio interior con plantas, piedra blanca y pared de ladrillo.</figcaption></figure>
+      <figure><img src="img/espacio-3.jpg" alt="Mesas junto al patio de MiN Café"><figcaption>Mesas junto al patio y lámparas colgantes de luz cálida.</figcaption></figure>
+      <figure><img src="img/espacio-4.jpg" alt="Entrada de MiN Café"><figcaption>Entrada del café con mesas exteriores y canteros de madera.</figcaption></figure>
+      <figure><img src="img/espacio-5.jpg" alt="Barra de MiN Café"><figcaption>Barra y sector de atención, con detalles en madera y verde.</figcaption></figure>
+      <figure><img src="img/espacio-6.jpg" alt="Salón de MiN Café"><figcaption>Salón principal con mesas amplias y distintos lugares para sentarse.</figcaption></figure>
+      <figure><img src="img/espacio-nuevo.jpg" alt="Salón de MiN Café con mesas y detalles verdes"><figcaption>Salón con mesas, madera y detalles verdes que mantienen la identidad de MiN.</figcaption></figure>
+    </div>
+  </div></section>
+</main>
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-logo">MiN Café</div>
+      <div class="footer-small">Café · comida · buenos momentos</div>
+    </div>
+    <div class="footer-contacto">
+      <a href="tel:+541170185910">11 7018-5910</a>
+      <a href="mailto:Mincafeoficial@gmail.com">Mincafeoficial@gmail.com</a>
+      <a href="https://www.instagram.com/mincafeoficial/" target="_blank" rel="noopener">@mincafeoficial</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const boton = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('menu-principal');
+  if(!boton || !menu) return;
+
+  function cerrarMenu(){
+    menu.classList.remove('menu-abierto');
+    boton.classList.remove('abierto');
+    boton.setAttribute('aria-expanded','false');
+    document.body.classList.remove('menu-mobile-open');
+  }
+
+  boton.addEventListener('click', function(){
+    const abrir = !menu.classList.contains('menu-abierto');
+    menu.classList.toggle('menu-abierto', abrir);
+    boton.classList.toggle('abierto', abrir);
+    boton.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    document.body.classList.toggle('menu-mobile-open', abrir);
+  });
+
+  menu.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', cerrarMenu);
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') cerrarMenu();
+  });
+
+  window.addEventListener('resize', function(){
+    if(window.innerWidth > 850) cerrarMenu();
+  });
+})();
+</script>
+</body>
+</html>
